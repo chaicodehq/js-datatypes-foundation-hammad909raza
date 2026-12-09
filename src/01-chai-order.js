@@ -34,9 +34,9 @@
  *      - Example: hasSpecialIngredient("Elaichi Masala Chai", "elaichi") => true
  *
  *   5. getFirstAndLastChar(order)
- *      - .charAt(0) se pehla character aur .at(-1) se aakhri character nikalo
  *      - Pehle .trim() karo
  *      - Return: { first, last }
+ *      - .charAt(0) se pehla character aur .at(-1) se aakhri character nikalo
  *      - Agar order string nahi hai ya trim ke baad empty hai, return null
  *      - Example: getFirstAndLastChar("masala chai") => { first: "m", last: "i" }
  *
@@ -47,20 +47,60 @@
  */
 export function getChaiOrderLength(order) {
   // Your code here
+  if(typeof order !== "string"){
+    return -1;
+  }
+  let newOrder =order.trim();
+  return newOrder.length;
 }
-
 export function shoutChaiOrder(order) {
   // Your code here
+  if (typeof order !== "string") {
+    return "";
+  }
+  let newOrder = order.trim();
+  if (newOrder === "") {
+    return "";
+  }
+  return newOrder.toUpperCase();
 }
 
 export function whisperChaiOrder(order) {
   // Your code here
+  if (typeof order !== "string") {
+    return "";
+  }
+  let newOrder = order.trim();
+  if (newOrder === "") {
+    return "";
+  }
+  return newOrder.toLowerCase();
 }
 
 export function hasSpecialIngredient(order, ingredient) {
   // Your code here
+  if (typeof order !== "string" || typeof ingredient !== "string") {
+    return false;
+  }
+  let newOrder = order.toLowerCase();
+  let hasIngredient = ingredient.toLowerCase();
+  return newOrder.includes(hasIngredient);
+
 }
 
 export function getFirstAndLastChar(order) {
   // Your code here
+  if (typeof order !== "string") {
+    return null;
+  }
+  let newOrder = order.trim();
+  if (newOrder === "") {
+    return null;
+  }
+  let first = newOrder.charAt(0);
+  let last = newOrder.at(-1);
+  return {
+    first ,
+    last
+  }
 }
