@@ -47,20 +47,57 @@
  */
 export function repeatPattern(pattern, times) {
   // Your code here
+  if (typeof pattern !== "string" || !Number.isInteger(times) || times < 0) {
+    return "";
+  }
+  let patternNew = pattern.repeat(times);
+  return patternNew;
 }
 
 export function extractRangoliCenter(design, start, end) {
   // Your code here
+  if (typeof design !== "string") {
+    return "";
+  }
+  if (typeof start !== "number" || typeof end !== "number") {
+    return "";
+  }
+  let newDesign = design.slice(start , end);
+  return newDesign;
 }
+
 
 export function splitAndJoinRangoli(colorString, oldSep, newSep) {
   // Your code here
+  if (typeof colorString !== "string") {
+    return "";
+  }
+  let newColor = colorString.split(oldSep);
+  let joinColor = newColor.join(newSep);
+  return joinColor;
 }
 
 export function replaceRangoliColor(design, oldColor, newColor) {
   // Your code here
+  if (typeof design !== "string"|| typeof oldColor !== "string" || typeof newColor !== "string") {
+    return "";
+  }
+  let replaceColor = design.replaceAll(oldColor , newColor);
+  return replaceColor;
 }
 
 export function makeRangoliBorder(char, length) {
   // Your code here
+  if (typeof char !== "string") {
+    return "";
+  }
+  if (length <= 0) {
+    return "";
+  }
+  if (typeof length !== "number") {
+    return "";
+  }
+  let newChar = char.repeat(length);
+  let newParam = newChar.slice(char , length);
+  return newParam;
 }
