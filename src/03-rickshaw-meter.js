@@ -52,20 +52,81 @@
  */
 export function parseFare(fareString) {
   // Your code here
+  if (typeof fareString !== "string") {
+    return -1
+  }
+  if (fareString === "") {
+    return -1;
+  }
+  let result = Number.parseFloat(fareString);
+  if (isNaN(result)) {
+    return -1;
+  }
+  return result;
 }
 
 export function roundFare(amount, decimalPlaces) {
   // Your code here
+  if (typeof amount !== "number") {
+    return "";
+  }
+  if (decimalPlaces < 0) {
+    return "";
+  }
+  if (!Number.isInteger(decimalPlaces)) {
+    return "";
+  }
+  let result = amount.toFixed(decimalPlaces);
+  return result;
 }
 
 export function calculateSurge(baseFare, surgeMultiplier) {
   // Your code here
+  if (typeof baseFare !== "number") {
+    return 0;
+  }
+  if (typeof surgeMultiplier !== "number") {
+    return 0;
+  }
+  if (baseFare < 0) {
+    return 0;
+  }
+  if (surgeMultiplier < 0) {
+    return 0;
+  }
+  let surgeCalculater = baseFare * surgeMultiplier;
+  let result = Math.ceil(surgeCalculater);
+  return result;
 }
 
 export function findCheapestAndCostliest(...fares) {
   // Your code here
+  let arg = [...fares];
+  let validFare = arg.filter(fares => Number.isFinite(fares));
+  if (validFare.length === 0) {
+    return null;
+  }
+  let cheapest = Math.min(...validFare);
+  let costliest = Math.max(...validFare);
+  return {
+    cheapest ,
+    costliest
+  };
 }
 
 export function getDistanceDifference(from, to) {
   // Your code here
+  let startDistanceNum = parseInt(from);
+  let endDistanceNum = parseInt(to);
+  if (startDistanceNum === endDistanceNum) {
+    return 0;
+  }
+  if (Number.isNaN(startDistanceNum)) {
+    return -1;
+  }
+  if (Number.isNaN(endDistanceNum)) {
+    return -1;
+  }
+  let difference = Math.abs(from - to);
+  return difference;
 }
