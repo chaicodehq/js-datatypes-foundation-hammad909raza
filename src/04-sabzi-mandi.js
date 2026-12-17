@@ -49,20 +49,65 @@
  */
 export function addToCart(cart, item) {
   // Your code here
+  let cartItem = [item];
+  if (typeof item !== "string"){
+    return cartItem.length;
+  }
+  if (item === "") {
+    return cartItem.length;
+  }
+  if (!Array.isArray(cart)) {
+    return -1;
+  }
+  cartItem = cart.push(item);
+  return cartItem;
 }
 
 export function addUrgentItem(cart, item) {
   // Your code here
+  let urgentItem =[item];
+  if (!Array.isArray(cart)) {
+    return [];
+  }
+  if (typeof item !== "string" || item.trim() === "") {
+    return cart;
+  }
+  urgentItem = cart.unshift(item);
+  return cart;
 }
 
 export function removeLastItem(cart) {
   // Your code here
+  let removedItem = [];
+  if (!Array.isArray(cart) || cart.length === 0) {
+    return undefined;
+  }
+  removedItem = cart.pop();
+  return removedItem;
 }
 
 export function isInCart(cart, item) {
   // Your code here
+  if (!Array.isArray(cart)) {
+    return false;
+  }
+  let includeItem = cart.includes(item);
+  return includeItem;
 }
 
 export function mergeCarts(cart1, cart2) {
   // Your code here
+  // if (!Array.isArray(cart1) && !Array.isArray(cart2)) {
+  //   return [];
+  // }
+  // if (!Array.isArray(cart1)) {
+  //   return cart2;
+  // }
+  // if (!Array.isArray(cart2)) {
+  //   return cart1;
+  // }
+  cart1 = Array.isArray(cart1) ? cart1 : [];
+  cart2 = Array.isArray(cart2) ? cart2 : [];
+  let cart3 = cart1.concat(cart2);
+  return cart3;
 }
