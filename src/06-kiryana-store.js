@@ -52,20 +52,59 @@
  */
 export function getItemNames(items) {
   // Your code here
+  if (!Array.isArray(items)) {
+    return [];
+  }
+  const Arraynames = items.map((items) => items.name);
+  return Arraynames;
 }
 
 export function getAffordableItems(items, maxPrice) {
   // Your code here
+  if (!Array.isArray(items)) {
+    return [];
+  }
+  if (typeof maxPrice !== "number") {
+    return [];
+  }
+  const affordableItems = items.filter((items) => (items.price <= maxPrice));
+  return affordableItems;
 }
 
 export function calculateTotal(items) {
   // Your code here
+  if (!Array.isArray(items) || items.length === 0) {
+    return 0;
+  }
+  const result = items.reduce((acc , curr)  => { 
+    const itemTotal = curr.qty * curr.price;
+    return itemTotal + acc;
+}, 0);
+return result;
 }
 
 export function sortByPrice(items, ascending) {
   // Your code here
+  if (!Array.isArray(items)) {
+    return [];
+  }
+  const copy = [...items];
+  const ascending1 = copy.sort((a , b) => {
+    return a.price - b.price});
+  let descending;
+  if (ascending === true) {
+    return ascending1;
+  } else {
+    return descending = copy.sort((a , b) => {
+    return b.price - a.price});;
+  }
 }
 
 export function formatBill(items) {
   // Your code here
+  if (!Array.isArray(items) || items.length === 0) return "";
+  // const total = items.reduce((acc , curr) => { return acc + (curr.price * curr.qty)} , 0);
+  const singleItem = items.map((item) => `${item.name} x ${item.qty} = Rs.${item.price * item.qty}`);
+  const totalBill = singleItem.join("\n");
+  return totalBill;
 }
