@@ -47,16 +47,55 @@
  */
 export function createPaanOrder(basePaan, customizations) {
   // Your code here
+  if (typeof basePaan !== "object" || basePaan === null) return {};
+  if (typeof customizations !== "object") return {...basePaan};
+  return Object.assign({} , basePaan , customizations);
 }
 
 export function freezeMenu(menu) {
   // Your code here
+  if (typeof menu !== "object" || menu === null) return {};
+  const freezeMenu = Object.freeze(menu);
+  return freezeMenu; 
 }
 
 export function updatePrices(menu, increase) {
   // Your code here
+  if (typeof menu !== "object" ) return {};
+  if(Array.isArray(menu)) return {};
+  if (menu === null ) return {};
+  if (typeof increase !== "number") return {};
+  if (Number.isNaN(increase)) return {};
+  if (!Number.isFinite(increase)) return {};
+  const newMenu = Object.entries(menu);
+  const updatedPrice = newMenu.map((singleItem) =>  {
+    const priceIncrease = singleItem[1] + increase;
+    const updatedArray = [singleItem[0] , priceIncrease]
+    return updatedArray;
+  });
+  const originalMenu = Object.fromEntries(updatedPrice);
+  return originalMenu;
 }
 
 export function mergeDailySpecials(regularMenu, specialsMenu) {
-  // Your code here
+  let regMenu = {};
+  let specMenu = {};
+  if (typeof regularMenu !== "object") {
+    return regMenu ;
+  }
+  if (typeof specialsMenu !== "object") {
+    return specMenu ;
+  }
+  if (regularMenu === null || Array.isArray(regularMenu)) {
+    regMenu = {};
+  } else {
+    regMenu = regularMenu;
+  }
+  if (specialsMenu === null || Array.isArray(specialsMenu)) {
+    specMenu = {};
+  } else {
+    specMenu = specialsMenu;
+  }
+  const copy = {...regularMenu , ...specialsMenu};
+  return copy;
 }
