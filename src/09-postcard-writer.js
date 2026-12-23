@@ -53,20 +53,46 @@
  */
 export function writePostcard(sender, receiver, message) {
   // Your code here
+  if (typeof sender !== "string" || sender.trim() === "") return "";
+  if (typeof receiver !== "string" || receiver.trim() === "") return "";
+  if (typeof message !== "string" || message.trim() === "") return "";
+  const postCard = `Priy ${receiver},\n\n${message}\n\nAapka/Aapki,\n${sender}`;
+  return postCard;
 }
 
 export function isValidPincode(code) {
   // Your code here
+  const regexDigits = /^\d+$/
+  if (typeof code !== "string") return false;
+  if (code.startsWith("0") || code.length !== 6 || regexDigits.test(code) === false) {
+    return false;
+  } else {
+    return true;
+  }
 }
 
 export function formatPostcardField(label, value, width) {
   // Your code here
+  if (typeof label !== "string") return "";
+  if (typeof value !== "string") return "";
+  const providedWidth = width ?? 12;
+  const allignedField = `${label.padEnd(providedWidth)}` + ": " + `${value}`;
+  return allignedField;  
 }
 
 export function isFromState(address, stateCode) {
   // Your code here
+  if (typeof address !== "string") return false;
+  if (typeof stateCode !== "string") return false;
+  if (address.endsWith(stateCode)){ return true;} else {return false;}
 }
 
 export function countVowels(message) {
   // Your code here
+  if (typeof message !== "string") return 0;
+  if (message === "") return 0;
+  const regexVowels = /[aeiouAEIOU]/g;
+  const vowelsResult = message.match(regexVowels);
+  if ((vowelsResult?.length ?? 0) === 0) return 0;
+  return vowelsResult.length; 
 }
